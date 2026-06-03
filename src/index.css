@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050506;
+    color: #FAFAFA;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-premium {
+    background: rgba(11, 11, 12, 0.65);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .glass-premium-gold {
+    background: rgba(11, 11, 12, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(197, 168, 128, 0.15);
+  }
+  
+  .glass-card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .glass-card-hover:hover {
+    transform: translateY(-6px);
+    border-color: rgba(197, 168, 128, 0.3);
+    box-shadow: 0 20px 40px -15px rgba(197, 168, 128, 0.15);
+    background: rgba(24, 24, 27, 0.85);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 25px rgba(197, 168, 128, 0.35);
+  }
+  
+  .gradient-gold-text {
+    background: linear-gradient(135deg, #FAFAFA 30%, #C5A880 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-gold-accent {
+    background: linear-gradient(135deg, #E6C387 0%, #C5A880 50%, #93764E 100%);
+  }
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, rgba(197, 168, 128, 0.45) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(197, 168, 128, 0.15) 100%);
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  
+  /* Remove scrollbars while maintaining functionality on premium elements */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
